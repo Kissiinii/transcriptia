@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRANSCRIPTIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg-base: #070d10;
+        --bg-surface: #0d1a1f;
+        --bg-card: #101e24;
+        --bg-border: #1a2e36;
+        --teal: #0dcfcf;
+        --teal-dim: #0a9999;
+        --teal-glow: rgba(13, 207, 207, 0.12);
+        --white: #f0fafa;
+        --muted: #5c8a8a;
+        --subtle: #2a4a50;
+        --danger: #ff5252;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg-base);
+        color: var(--white);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 40px;
+        backdrop-filter: blur(16px);
+        background: rgba(7, 13, 16, 0.72);
+        border-bottom: 1px solid rgba(26, 46, 54, 0.6);
+      }
+
+      .nav-brand {
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        color: var(--white);
+        text-transform: uppercase;
+      }
+
+      .nav-brand span {
+        color: var(--teal);
+      }
+
+      .nav-tabs {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--bg-surface);
+        border: 1px solid var(--bg-border);
+        border-radius: 999px;
+        padding: 6px;
+      }
+
+      .nav-tab {
+        padding: 7px 18px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        transition: all 0.2s;
+      }
+
+      .nav-tab:hover {
+        color: var(--white);
+      }
+
+      .nav-tab.active {
+        background: var(--teal);
+        color: #030d0d;
+      }
+
+      .nav-cta {
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1.5px solid var(--white);
+        background: transparent;
+        color: var(--white);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-cta:hover {
+        background: var(--white);
+        color: var(--bg-base);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 120px 40px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-glow {
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 400px;
+        background: radial-gradient(
+          ellipse,
+          rgba(13, 207, 207, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .section-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+
+      .section-label::before {
+        content: "";
+        display: block;
+        width: 32px;
+        height: 1px;
+        background: var(--subtle);
+      }
+
+      .hero-title {
+        font-size: clamp(28px, 4vw, 50px);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        text-align: center;
+        max-width: 600px;
+        margin-bottom: 20px;
+      }
+
+      .hero-title .accent {
+        color: var(--teal);
+      }
+
+      .hero-sub {
+        font-size: 17px;
+        font-weight: 400;
+        color: var(--muted);
+        text-align: center;
+        max-width: 480px;
+        line-height: 1.65;
+        margin-bottom: 56px;
+      }
+
+      .hero-sub strong {
+        color: var(--white);
+        font-weight: 600;
+      }
+
+      /* ── INPUT CARD ── */
+      .input-card {
+        width: 100%;
+        max-width: 660px;
+        background: var(--bg-card);
+        border: 1px solid var(--bg-border);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      .input-tabs {
+        display: flex;
+        border-bottom: 1px solid var(--bg-border);
+      }
+
+      .input-tab {
+        flex: 1;
+        padding: 16px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        transition: all 0.2s;
+        border-bottom: 2px solid transparent;
+      }
+
+      .input-tab:hover {
+        color: var(--white);
+      }
+
+      .input-tab.active {
+        color: var(--teal);
+        border-bottom-color: var(--teal);
+        background: rgba(13, 207, 207, 0.04);
+      }
+
+      .input-body {
+        padding: 32px;
+      }
+
+      /* DROP ZONE */
+      .dropzone {
+        border: 1.5px dashed var(--bg-border);
+        border-radius: 14px;
+        padding: 48px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+      }
+
+      .dropzone:hover,
+      .dropzone.drag-over {
+        border-color: var(--teal-dim);
+        background: var(--teal-glow);
+      }
+
+      .dropzone input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      .dropzone-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--bg-surface);
+        border: 1px solid var(--bg-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+
+      .dropzone-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--white);
+      }
+
+      .dropzone-sub {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+
+      .dropzone-filename {
+        font-size: 13px;
+        color: var(--teal);
+        font-weight: 500;
+        margin-top: 4px;
+      }
+
+      /* YOUTUBE INPUT */
+      .yt-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .yt-label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .yt-input-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        background: var(--bg-surface);
+        border: 1px solid var(--bg-border);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+
+      .yt-input-wrap:focus-within {
+        border-color: var(--teal-dim);
+      }
+
+      .yt-icon {
+        padding: 0 14px;
+        font-size: 18px;
+        color: var(--muted);
+      }
+
+      .yt-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--white);
+        font-size: 14px;
+        font-family: "Inter", sans-serif;
+        padding: 14px 14px 14px 0;
+      }
+
+      .yt-input::placeholder {
+        color: var(--muted);
+      }
+
+      /* CTA BUTTON */
+      .btn-primary {
+        width: 100%;
+        padding: 16px;
+        border-radius: 12px;
+        border: none;
+        background: var(--teal);
+        color: #030d0d;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .btn-primary:hover {
+        background: #10e8e8;
+        transform: translateY(-1px);
+      }
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+      .btn-primary:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-ghost {
+        padding: 12px 24px;
+        border-radius: 12px;
+        border: 1px solid var(--bg-border);
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--muted);
+        color: var(--white);
+      }
+
+      /* ── STATS ROW ── */
+      .stats-row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .stat-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--teal);
+      }
+
+      /* ── LOADING OVERLAY ── */
+      .loading-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 13, 16, 0.88);
+        backdrop-filter: blur(8px);
+        z-index: 200;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+      }
+
+      .loading-overlay.visible {
+        display: flex;
+      }
+
+      .loading-card {
+        background: var(--bg-card);
+        border: 1px solid var(--bg-border);
+        border-radius: 20px;
+        padding: 48px 56px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        max-width: 400px;
+        width: 90%;
+      }
+
+      .spinner {
+        width: 48px;
+        height: 48px;
+        border: 3px solid var(--bg-border);
+        border-top-color: var(--teal);
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .loading-title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .loading-sub {
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.6;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 3px;
+        background: var(--bg-border);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--teal);
+        border-radius: 999px;
+        width: 0%;
+        transition: width 0.4s ease;
+        animation: indeterminate 1.6s ease infinite;
+      }
+
+      @keyframes indeterminate {
+        0% {
+          width: 0%;
+          margin-left: 0%;
+        }
+        50% {
+          width: 60%;
+          margin-left: 20%;
+        }
+        100% {
+          width: 0%;
+          margin-left: 100%;
+        }
+      }
+
+      /* ── RESULT SECTION ── */
+      .result-section {
+        display: none;
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 120px 40px 80px;
+      }
+
+      .result-section.visible {
+        display: block;
+      }
+
+      .result-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 32px;
+        flex-wrap: wrap;
+      }
+
+      .result-title {
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .result-title .accent {
+        color: var(--teal);
+      }
+
+      .result-actions {
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .result-card {
+        background: var(--bg-card);
+        border: 1px solid var(--bg-border);
+        border-radius: 16px;
+        padding: 28px;
+        font-size: 15px;
+        line-height: 1.75;
+        color: #c8e8e8;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 500px;
+        overflow-y: auto;
+      }
+
+      .result-card::-webkit-scrollbar {
+        width: 4px;
+      }
+      .result-card::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .result-card::-webkit-scrollbar-thumb {
+        background: var(--subtle);
+        border-radius: 999px;
+      }
+
+      .result-meta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+
+      .meta-badge {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--bg-surface);
+        border: 1px solid var(--bg-border);
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .meta-badge .dot {
+        color: var(--teal);
+      }
+
+      /* ── TOAST ── */
+      .toast {
+        position: fixed;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: var(--bg-card);
+        border: 1px solid var(--bg-border);
+        border-radius: 12px;
+        padding: 14px 24px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--white);
+        z-index: 300;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        white-space: nowrap;
+      }
+
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast .toast-icon {
+        color: var(--teal);
+        font-size: 16px;
+      }
+
+      /* ── PIX MODAL ── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 13, 16, 0.88);
+        backdrop-filter: blur(10px);
+        z-index: 400;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-overlay.visible {
+        display: flex;
+      }
+
+      .modal-card {
+        background: var(--bg-card);
+        border: 1px solid var(--bg-border);
+        border-radius: 24px;
+        padding: 40px 44px;
+        max-width: 420px;
+        width: 90%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        position: relative;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 20px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 20px;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.2s;
+      }
+
+      .modal-close:hover { color: var(--white); }
+
+      .modal-icon {
+        font-size: 36px;
+        text-align: center;
+      }
+
+      .modal-title {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-align: center;
+      }
+
+      .modal-title span { color: var(--teal); }
+
+      .modal-desc {
+        font-size: 14px;
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.65;
+      }
+
+      .pix-box {
+        background: var(--bg-surface);
+        border: 1px solid var(--bg-border);
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .pix-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .pix-key {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--white);
+        word-break: break-all;
+      }
+
+      .pix-copy {
+        flex-shrink: 0;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--bg-border);
+        background: transparent;
+        color: var(--teal);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+
+      .pix-copy:hover {
+        background: var(--teal-glow);
+        border-color: var(--teal-dim);
+      }
+
+      .modal-footer {
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      /* ── HIDDEN ── */
+      .hidden {
+        display: none !important;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 640px) {
+        nav {
+          padding: 14px 20px;
+        }
+        .nav-tabs {
+          display: none;
+        }
+        .hero {
+          padding: 100px 20px 60px;
+        }
+        .input-body {
+          padding: 20px;
+        }
+        .result-section {
+          padding: 100px 20px 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="nav-brand">TRANSCRIPT<span>IA</span></div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="scrollToTop()">
+          Transcrever
+        </button>
+        <button class="nav-tab" onclick="showResult()">Resultado</button>
+      </div>
+      <button class="nav-cta" onclick="openPix()">
+        Ajude o criador ♥
+      </button>
+    </nav>
+
+    <!-- HERO / INPUT -->
+    <section class="hero" id="hero-section">
+      <div class="hero-glow"></div>
+
+      <div class="section-label">Transcrição com IA</div>
+
+      <h2 class="hero-title">
+        Áudio e vídeo<br />
+        em texto<span class="accent">.</span>
+      </h2>
+
+      <p class="hero-sub">
+        Envie um arquivo ou cole um link do YouTube.
+        <strong>Resultado em segundos.</strong>
+      </p>
+
+      <!-- INPUT CARD -->
+      <div class="input-card">
+        <div class="input-tabs">
+          <button class="input-tab active" onclick="switchTab('file')">
+            📁 &nbsp;Arquivo
+          </button>
+          <button class="input-tab" onclick="switchTab('youtube')">
+            ▶ &nbsp;YouTube
+          </button>
+        </div>
+
+        <div class="input-body">
+          <!-- FILE TAB -->
+          <div id="tab-file">
+            <div
+              class="dropzone"
+              id="dropzone"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDrop(event)"
+            >
+              <input
+                type="file"
+                id="file-input"
+                accept="audio/*,video/*,.mp3,.mp4,.mkv,.avi,.mov,.webm,.wav"
+                onchange="handleFileSelect(event)"
+              />
+              <div class="dropzone-icon">🎧</div>
+              <div class="dropzone-title" id="dz-title">
+                Arraste seu arquivo aqui
+              </div>
+              <div class="dropzone-sub" id="dz-sub">
+                MP3, MP4, WAV, MKV, AVI, MOV, WEBM
+              </div>
+              <div class="dropzone-filename hidden" id="dz-filename"></div>
+            </div>
+            <button
+              class="btn-primary"
+              id="btn-transcribe-file"
+              onclick="transcribeFile()"
+              disabled
+            >
+              Transcrever arquivo &nbsp;→
+            </button>
+          </div>
+
+          <!-- YOUTUBE TAB -->
+          <div id="tab-youtube" class="hidden">
+            <div class="yt-panel">
+              <div class="yt-label">URL do YouTube</div>
+              <div class="yt-input-wrap">
+                <span class="yt-icon">▶</span>
+                <input
+                  class="yt-input"
+                  id="yt-url"
+                  type="url"
+                  placeholder="https://youtube.com/watch?v=..."
+                  oninput="handleYtInput()"
+                />
+              </div>
+            </div>
+            <button
+              class="btn-primary"
+              id="btn-transcribe-yt"
+              onclick="transcribeYoutube()"
+              disabled
+            >
+              Transcrever YouTube &nbsp;→
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RESULT SECTION -->
+    <section class="result-section" id="result-section">
+      <div class="result-header">
+        <div>
+          <div class="section-label">Transcrição concluída</div>
+          <h2 class="result-title">Resultado<span class="accent">.</span></h2>
+        </div>
+        <div class="result-actions">
+          <button class="btn-ghost" onclick="copyText()">Copiar</button>
+          <button class="btn-ghost" onclick="downloadTxt()">Baixar .txt</button>
+          <button class="btn-ghost" onclick="resetAll()">← Nova</button>
+        </div>
+      </div>
+
+      <div class="result-card" id="result-text"></div>
+
+      <div class="result-meta">
+        <div class="meta-badge">
+          <span class="dot">●</span> <span id="meta-chars">0 caracteres</span>
+        </div>
+        <div class="meta-badge">
+          <span class="dot">●</span> <span id="meta-words">0 palavras</span>
+        </div>
+        <div class="meta-badge">
+          <span class="dot">●</span> <span id="meta-source">–</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-card">
+        <div class="spinner"></div>
+        <div class="loading-title">
+          Transcrevendo<span style="color: var(--teal)">.</span>
+        </div>
+        <div class="loading-sub" id="loading-msg">
+          Processando áudio com Whisper.<br />Isso pode levar alguns segundos.
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- PIX MODAL -->
+    <div class="modal-overlay" id="pix-modal" onclick="closePix(event)">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closePix()">✕</button>
+        <div class="modal-icon">💚</div>
+        <div class="modal-title">Apoie o criador<span>.</span></div>
+        <p class="modal-desc">
+          Esta ferramenta é gratuita e feita com muito carinho.<br />
+          Se te ajudou, considere fazer um PIX de qualquer valor.
+        </p>
+        <div class="pix-box">
+          <div>
+            <div class="pix-label">Chave PIX (Aleatória)</div>
+            <div class="pix-key">aa0903ef-023a-4cf0-bd9e-6c0fc02cbe77</div>
+          </div>
+          <button class="pix-copy" onclick="copyPix()">Copiar</button>
+        </div>
+        <div class="modal-footer">
+          Qualquer valor já faz diferença. Obrigado! 🙏
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <span class="toast-icon">✓</span>
+      <span id="toast-msg">Copiado!</span>
+    </div>
+
+    <script>
+      const API = "http://localhost:8000";
+
+      let currentTab = "file";
+      let selectedFile = null;
+      let lastText = "";
+      let lastFilename = "transcricao.txt";
+
+      // ── TABS ──
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll(".input-tab").forEach((t, i) => {
+          t.classList.toggle(
+            "active",
+            (i === 0 && tab === "file") || (i === 1 && tab === "youtube"),
+          );
+        });
+        document
+          .getElementById("tab-file")
+          .classList.toggle("hidden", tab !== "file");
+        document
+          .getElementById("tab-youtube")
+          .classList.toggle("hidden", tab !== "youtube");
+      }
+
+      // ── FILE DROP ──
+      function handleDragOver(e) {
+        e.preventDefault();
+        document.getElementById("dropzone").classList.add("drag-over");
+      }
+
+      function handleDragLeave(e) {
+        document.getElementById("dropzone").classList.remove("drag-over");
+      }
+
+      function handleDrop(e) {
+        e.preventDefault();
+        document.getElementById("dropzone").classList.remove("drag-over");
+        const file = e.dataTransfer.files[0];
+        if (file) setFile(file);
+      }
+
+      function handleFileSelect(e) {
+        const file = e.target.files[0];
+        if (file) setFile(file);
+      }
+
+      function setFile(file) {
+        selectedFile = file;
+        document.getElementById("dz-title").textContent = "Arquivo selecionado";
+        document.getElementById("dz-sub").classList.add("hidden");
+        const fn = document.getElementById("dz-filename");
+        fn.textContent = file.name;
+        fn.classList.remove("hidden");
+        document.getElementById("btn-transcribe-file").disabled = false;
+      }
+
+      // ── YOUTUBE INPUT ──
+      function handleYtInput() {
+        const val = document.getElementById("yt-url").value.trim();
+        document.getElementById("btn-transcribe-yt").disabled = val.length < 10;
+      }
+
+      // ── TRANSCRIBE FILE ──
+      async function transcribeFile() {
+        if (!selectedFile) return;
+        showLoading("Enviando arquivo e transcrevendo…");
+
+        const form = new FormData();
+        form.append("file", selectedFile);
+
+        try {
+          const res = await fetch(`${API}/transcribe`, {
+            method: "POST",
+            body: form,
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          hideLoading();
+          showResultText(data.text, selectedFile.name);
+        } catch (err) {
+          hideLoading();
+          showToast("Erro: " + err.message, true);
+        }
+      }
+
+      // ── TRANSCRIBE YOUTUBE ──
+      async function transcribeYoutube() {
+        const url = document.getElementById("yt-url").value.trim();
+        if (!url) return;
+        showLoading(
+          "Baixando áudio do YouTube e transcrevendo…\nIsso pode levar alguns segundos.",
+        );
+
+        try {
+          const res = await fetch(`${API}/youtube`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          hideLoading();
+          showResultText(data.text, "youtube_transcricao.txt");
+        } catch (err) {
+          hideLoading();
+          showToast("Erro: " + err.message, true);
+        }
+      }
+
+      // ── RESULT ──
+      function showResultText(text, filename) {
+        lastText = text;
+        lastFilename = filename.replace(/\.[^/.]+$/, "") + "_transcricao.txt";
+
+        document.getElementById("result-text").textContent = text;
+        document.getElementById("meta-chars").textContent =
+          text.length.toLocaleString("pt-BR") + " caracteres";
+        document.getElementById("meta-words").textContent =
+          text.trim().split(/\s+/).length.toLocaleString("pt-BR") + " palavras";
+        document.getElementById("meta-source").textContent =
+          currentTab === "file" ? selectedFile?.name || "arquivo" : "YouTube";
+
+        document.getElementById("hero-section").classList.add("hidden");
+        document.getElementById("result-section").classList.add("visible");
+
+        document.querySelectorAll(".nav-tab")[1].classList.add("active");
+        document.querySelectorAll(".nav-tab")[0].classList.remove("active");
+      }
+
+      function showResult() {
+        if (!lastText) return;
+        document.getElementById("hero-section").classList.add("hidden");
+        document.getElementById("result-section").classList.add("visible");
+      }
+
+      function resetAll() {
+        document.getElementById("hero-section").classList.remove("hidden");
+        document.getElementById("result-section").classList.remove("visible");
+        document.querySelectorAll(".nav-tab")[0].classList.add("active");
+        document.querySelectorAll(".nav-tab")[1].classList.remove("active");
+        selectedFile = null;
+        lastText = "";
+        document.getElementById("file-input").value = "";
+        document.getElementById("yt-url").value = "";
+        document.getElementById("dz-title").textContent =
+          "Arraste seu arquivo aqui";
+        document.getElementById("dz-sub").classList.remove("hidden");
+        document.getElementById("dz-filename").classList.add("hidden");
+        document.getElementById("btn-transcribe-file").disabled = true;
+        document.getElementById("btn-transcribe-yt").disabled = true;
+      }
+
+      // ── LOADING ──
+      function showLoading(msg) {
+        document.getElementById("loading-msg").innerHTML = msg.replace(
+          "\n",
+          "<br/>",
+        );
+        document.getElementById("loading-overlay").classList.add("visible");
+      }
+
+      function hideLoading() {
+        document.getElementById("loading-overlay").classList.remove("visible");
+      }
+
+      // ── UTILS ──
+      function copyText() {
+        if (!lastText) return;
+        navigator.clipboard
+          .writeText(lastText)
+          .then(() => showToast("Texto copiado!"));
+      }
+
+      function downloadTxt() {
+        if (!lastText) return;
+        const blob = new Blob([lastText], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = lastFilename;
+        a.click();
+      }
+
+      function scrollToTop() {
+        document.getElementById("hero-section").classList.remove("hidden");
+        document.getElementById("result-section").classList.remove("visible");
+        document.querySelectorAll(".nav-tab")[0].classList.add("active");
+        document.querySelectorAll(".nav-tab")[1].classList.remove("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ── PIX ──
+      function openPix() {
+        document.getElementById("pix-modal").classList.add("visible");
+      }
+
+      function closePix(e) {
+        if (!e || e.target === document.getElementById("pix-modal")) {
+          document.getElementById("pix-modal").classList.remove("visible");
+        }
+      }
+
+      function copyPix() {
+        navigator.clipboard
+          .writeText("aa0903ef-023a-4cf0-bd9e-6c0fc02cbe77")
+          .then(() => showToast("Chave PIX copiada!"));
+      }
+
+      let toastTimer;
+      function showToast(msg, isError = false) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        toast.querySelector(".toast-icon").textContent = isError ? "✕" : "✓";
+        toast.querySelector(".toast-icon").style.color = isError
+          ? "var(--danger)"
+          : "var(--teal)";
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+    </script>
+  </body>
+</html>
